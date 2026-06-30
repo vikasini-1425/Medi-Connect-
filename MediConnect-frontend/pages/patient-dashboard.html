@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediConnect — Patient Dashboard</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="../js/mockData.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body class="theme theme-light">
+  <header class="dash-nav">
+    <a href="../index.html" class="brand mini"><img src="../assets/logo.svg" class="logo"/>MediConnect</a>
+    <div class="actions">
+      <button id="toggleTheme" class="btn ghost">🌓</button>
+      <a href="./doctor-dashboard.html" class="btn outline">Doctor</a>
+      <a href="./admin-dashboard.html" class="btn outline">Admin</a>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="user-card glass">
+        <div class="avatar">P</div>
+        <div>
+          <div class="name" id="patientName">Patient Demo</div>
+          <div class="meta">Health Points: <span id="healthPoints">0</span></div>
+        </div>
+      </div>
+      <nav class="menu">
+        <button class="menu-item active" data-pane="book">📅 Book</button>
+        <button class="menu-item" data-pane="appointments">🗂️ Appointments</button>
+        <button class="menu-item" data-pane="vault">📄 Vault</button>
+        <button class="menu-item" data-pane="feedback">⭐ Feedback</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <!-- Book -->
+      <section class="pane visible" id="pane-book" data-aos="fade-up">
+        <h2>Book an Appointment</h2>
+        <form id="bookForm" class="grid two">
+          <label>
+            <span>Specialization</span>
+            <select id="specSelect" required></select>
+          </label>
+          <label>
+            <span>Doctor</span>
+            <select id="doctorSelect" required></select>
+          </label>
+          <label>
+            <span>Date</span>
+            <input type="date" id="dateInput" required/>
+          </label>
+          <label>
+            <span>Time</span>
+            <input type="time" id="timeInput" required/>
+          </label>
+          <label class="full">
+            <span>Symptoms (optional)</span>
+            <input type="text" id="symptomsInput" placeholder="e.g., fever, cough"/>
+          </label>
+          <button class="btn full">Book</button>
+        </form>
+
+        <div class="tips" id="tipsBox"></div>
+      </section>
+
+      <!-- Appointments -->
+      <section class="pane" id="pane-appointments" data-aos="fade-up">
+        <h2>Your Appointments</h2>
+        <div id="apptList" class="list"></div>
+      </section>
+
+      <!-- Vault -->
+      <section class="pane" id="pane-vault" data-aos="fade-up">
+        <h2>Prescription & Report Vault</h2>
+        <form id="vaultForm" class="grid two">
+          <label>
+            <span>Title</span>
+            <input type="text" id="vaultTitle" required/>
+          </label>
+          <label>
+            <span>File URL (PDF/Image)</span>
+            <input type="url" id="vaultUrl" placeholder="https://..." required/>
+          </label>
+          <button class="btn full">Add to Vault</button>
+        </form>
+        <div id="vaultList" class="grid two"></div>
+      </section>
+
+      <!-- Feedback -->
+      <section class="pane" id="pane-feedback" data-aos="fade-up">
+        <h2>Rate your Doctor</h2>
+        <form id="fbForm" class="grid two">
+          <label>
+            <span>Doctor</span>
+            <select id="fbDoctor" required></select>
+          </label>
+          <label>
+            <span>Rating</span>
+            <input type="number" id="fbRating" min="1" max="5" required/>
+          </label>
+          <label class="full">
+            <span>Comment</span>
+            <input type="text" id="fbComment" placeholder="Great consultation!" />
+          </label>
+          <button class="btn full">Submit</button>
+        </form>
+        <div id="fbList" class="list"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

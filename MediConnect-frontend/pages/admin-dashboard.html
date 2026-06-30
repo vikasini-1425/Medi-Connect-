@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediConnect — Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="../js/mockData.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body class="theme theme-light">
+  <header class="dash-nav">
+    <a href="../index.html" class="brand mini"><img src="../assets/logo.svg" class="logo"/>MediConnect</a>
+    <div class="actions">
+      <button id="toggleTheme" class="btn ghost">🌓</button>
+      <a href="./patient-dashboard.html" class="btn outline">Patient</a>
+      <a href="./doctor-dashboard.html" class="btn outline">Doctor</a>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="user-card glass">
+        <div class="avatar">A</div>
+        <div>
+          <div class="name">Admin</div>
+          <div class="meta">System Overview</div>
+        </div>
+      </div>
+      <nav class="menu">
+        <button class="menu-item active" data-pane="doctors">👨‍⚕️ Doctors</button>
+        <button class="menu-item" data-pane="analytics">📊 Analytics</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="pane visible" id="pane-doctors">
+        <h2>Manage Doctors</h2>
+        <form id="docForm" class="grid three">
+          <label>
+            <span>Name</span>
+            <input id="docName" required/>
+          </label>
+          <label>
+            <span>Specialization</span>
+            <input id="docSpec" required/>
+          </label>
+          <label>
+            <span>Rating (1-5)</span>
+            <input id="docRating" type="number" min="1" max="5" required/>
+          </label>
+          <button class="btn full">Add Doctor</button>
+        </form>
+        <div id="docList" class="grid three"></div>
+      </section>
+
+      <section class="pane" id="pane-analytics">
+        <h2>System Analytics</h2>
+        <canvas id="apptChart" width="600" height="320" class="card glass"></canvas>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
